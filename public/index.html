@@ -1,44 +1,132 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>アプリ一覧</title>
-    <style>
-        body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #333; }
-        h1 { font-size: 1.4rem; }
-        ul { list-style: none; padding: 0; }
-        li { padding: 12px 0; border-bottom: 1px solid #eee; }
-        a { font-size: 1.1rem; text-decoration: none; color: #0366d6; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff6f0">
+  <title>Cakey — オリジナルケーキメーカー</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/cake.css">
 </head>
 <body>
-    <h1>アプリ一覧</h1>
-    <ul id="appList"></ul>
+  <div class="shop-background" aria-hidden="true"><span class="bg-sparkle sparkle-one">✦</span><span class="bg-sparkle sparkle-two">✧</span><span class="bg-sparkle sparkle-three">✿</span></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Cakey ホーム">
+      <span class="brand-mark">✿</span>
+      <span><strong>Cakey</strong><small>little cake atelier</small></span>
+    </a>
+    <div class="top-note"><span class="open-dot"></span> きょうも、甘いものをつくろう。</div>
+    <a class="nav-link" href="#my-shop"><span>♡</span> わたしのお店</a>
+  </header>
 
-    <script>
-        // サーバーから .html ファイルの一覧を取得してリンクを表示する
-        async function loadPages() {
-            const response = await fetch('/api/pages');
-            const files = await response.json();
+  <main>
+    <section class="welcome">
+      <div class="eyebrow"><span></span> YOUR VERY OWN CAKE <span></span></div>
+      <h1><em>Cakey</em></h1>
+      <p>色もかたちも、好きなものを好きなだけ。<br class="mobile-break">あなただけの特別なケーキをデザインしてね。</p>
+    </section>
 
-            const list = document.getElementById('appList');
-            if (files.length === 0) {
-                list.innerHTML = '<li>public/ に .html ファイルがありません。</li>';
-                return;
-            }
+    <div class="workspace">
+      <section class="customizer" aria-label="ケーキのカスタマイズ">
+        <div class="panel-heading">
+          <div><span class="step-label">LET'S DESIGN</span><h2>ケーキをカスタム</h2></div>
+          <span class="tiny-cake" aria-hidden="true">🍰</span>
+        </div>
 
-            files.forEach(name => {
-                const li = document.createElement('li');
-                const a = document.createElement('a');
-                a.href = name;
-                a.textContent = name;
-                li.appendChild(a);
-                list.appendChild(li);
-            });
-        }
+        <div class="field-group name-field">
+          <label for="cake-name">ケーキに名前をつける <span>OPTIONAL</span></label>
+          <input id="cake-name" type="text" maxlength="24" value="" placeholder="例：とっておきのケーキ">
+        </div>
 
-        loadPages();
-    </script>
+        <section class="control-section stage-section" data-stage="0">
+          <div class="section-title"><span class="section-number">01</span><div><h3>スポンジ</h3><p>ベースになる味と色を選んでね</p></div></div>
+          <div class="choice-grid sponge-choices" id="sponge-choices" role="radiogroup" aria-label="スポンジの色・味"></div>
+          <div class="tier-row"><span>段数</span><div class="segmented tier-choices" id="tier-choices" role="radiogroup" aria-label="ケーキの段数"></div></div>
+        </section>
+
+        <section class="control-section stage-section" data-stage="1" hidden>
+          <div class="section-title"><span class="section-number">02</span><div><h3>クリーム</h3><p>色と塗り方を組み合わせよう</p></div></div>
+          <div class="choice-grid cream-choices" id="cream-choices" role="radiogroup" aria-label="クリームの種類"></div>
+          <div class="field-group style-field">
+            <label for="cream-style">クリームの塗り方</label>
+            <div class="select-wrap"><select id="cream-style">
+              <option value="smooth">なめらか</option><option value="pipette">絞りクリーム</option><option value="ruffle">フリル</option><option value="wave">波模様</option>
+            </select><span>⌄</span></div>
+          </div>
+        </section>
+
+        <section class="control-section topping-section stage-section" data-stage="2" hidden>
+          <div class="section-title"><span class="section-number">03</span><div><h3>お絵描き</h3><p>描く面を選んで、好きな模様を描こう</p></div></div>
+          <div class="cake-pen-tools" aria-label="ケーキのお絵描き">
+            <div class="ink-surface-picker" role="group" aria-label="描く面"><span>描く面</span><button id="ink-surface-top" type="button" class="selected" aria-pressed="true">上面</button><button id="ink-surface-side" type="button" aria-pressed="false">側面</button></div>
+            <div class="cake-pen-buttons"><button id="toggle-cake-pen" type="button" aria-pressed="false">✎ ペン</button><button id="toggle-cake-eraser" type="button" aria-pressed="false">消しゴム</button><button id="undo-cake-ink" type="button" disabled>ひとつ戻す</button><button id="clear-cake-ink" type="button" disabled>全部消す</button></div>
+            <div class="ink-settings">
+              <label for="ink-color">線の色 <input id="ink-color" type="color" value="#684139"></label>
+              <label for="ink-width">太さ <input id="ink-width" type="range" min="0.5" max="5" step="0.5" value="1.8"><output id="ink-width-value" for="ink-width">1.8</output></label>
+            </div>
+            <p>描く面を選び、ペンか消しゴムでプレビューのケーキをドラッグしてね。</p>
+          </div>
+        </section>
+
+        <section class="control-section decor-section stage-section" data-stage="3" hidden>
+          <div class="section-title"><span class="section-number">04</span><div><h3>ろうそく</h3><p>ボタンを押すたび1本追加。ドラッグで位置を調整しよう</p></div></div>
+          <div class="chip-grid" id="decoration-choices"></div>
+          <div class="decor-options">
+            <div class="field-group"><label for="decor-position">追加する位置</label><div class="select-wrap"><select id="decor-position"><option value="around">上面に散らす</option><option value="top">上面の中央</option><option value="front">手前側の上面</option></select><span>⌄</span></div></div>
+            <div class="field-group candle-color-field"><label for="candle-color">しま模様の色</label><input id="candle-color" type="color" value="#b49acb"></div>
+          </div>
+        </section>
+        <section class="placed-items-panel" id="placed-items-panel" hidden aria-label="配置した素材の編集">
+          <div class="placed-items-heading"><div><h3>配置した素材</h3><p>ドラッグで移動し、配置面・高さ・向きを調整できます</p></div><span class="placed-count" id="placed-count">0</span></div>
+          <div class="placed-items-list" id="placed-items-list"></div>
+          <div class="selected-item-controls" id="selected-item-controls" hidden>
+            <strong id="selected-item-name"></strong>
+            <label for="item-surface">配置面 <select id="item-surface"><option value="top">上面</option><option value="side">側面</option></select></label>
+            <label for="item-size">大きさ <input id="item-size" type="range" min="50" max="180" value="100"></label>
+            <label for="item-rotation">向き <input id="item-rotation" type="range" min="-180" max="180" value="0"></label>
+            <label for="item-tilt">傾き <input id="item-tilt" type="range" min="-60" max="60" value="0"></label>
+            <label for="item-lift">高さ・奥行き <input id="item-lift" type="range" min="0" max="40" value="0"></label>
+            <label class="selected-candle-color" id="selected-candle-color-field" for="selected-candle-color">しま模様の色 <input id="selected-candle-color" type="color" value="#b49acb"></label>
+            <button class="remove-selected-item" id="delete-selected-item" type="button">この素材を削除</button>
+          </div>
+        </section>
+        <div class="workflow-controls">
+          <div class="workflow-progress" aria-live="polite"><span id="workflow-step">STEP 1 / 4</span><span class="progress-track"><i id="progress-value"></i></span></div>
+          <div class="workflow-buttons"><button class="button-secondary" id="step-back" type="button" hidden>戻る</button><button class="button-primary" id="step-next" type="button" disabled>スポンジを選んでね</button><button class="button-primary" id="finish-cake" type="button" hidden>完成して回す ✨</button></div>
+        </div>
+        <div class="customizer-foot"><span>✦</span> 自由に描いた模様と、立体のろうそくで仕上げよう</div>
+      </section>
+
+      <aside class="preview-column">
+        <div class="preview-card">
+          <div class="preview-topline"><span class="preview-live"><span></span> LIVE PREVIEW</span><span class="preview-id">NO. <b id="cake-number">001</b></span></div>
+          <div class="cake-scene" id="cake-scene" aria-label="カスタマイズ中のケーキ。ドラッグで回転できます">
+            <div class="scene-glow"></div>
+            <span class="scene-flower flower-a">✿</span><span class="scene-flower flower-b">✾</span><span class="scene-star star-a">✧</span><span class="scene-star star-b">✦</span>
+            <div class="cake-spin" id="cake-spin"><div class="cake-stack" id="cake-stack"></div></div>
+            <div class="scene-empty" id="scene-empty">スポンジを選ぶと、ここにケーキができるよ</div>
+            <div class="cake-stand"><div class="stand-top"></div><div class="stand-neck"></div><div class="stand-foot"></div></div>
+            <div class="scene-shadow"></div>
+          </div>
+          <div class="preview-caption"><span class="caption-rule"></span><span id="preview-name">あなただけのケーキ</span><span class="caption-rule"></span></div>
+          <div class="preview-meta"><span><i class="meta-dot sponge-dot"></i><span id="sponge-summary">未選択</span></span><span><i class="meta-dot cream-dot"></i><span id="cream-summary">未選択</span></span></div>
+          <div class="spin-hint"><span>✦</span> ケーキをドラッグして、好きな向きから見られます</div>
+          <div class="preview-actions"><button class="button-secondary" id="reset-button" type="button">最初から</button></div>
+        </div>
+        <div class="shop-note"><span class="note-icon">🧁</span><span><strong>今日のおすすめ</strong><br>お気に入りのケーキを、あなたのお店に並べよう。</span><span class="note-arrow">↗</span></div>
+      </aside>
+    </div>
+
+    <section class="my-shop" id="my-shop">
+      <div class="shop-heading"><div><span class="step-label">YOUR LITTLE CAKE SHOP</span><h2>わたしのお店 <span>♡</span></h2></div><span class="shop-count" id="shop-count">0 cakes</span></div>
+      <div class="shop-shelf" id="shop-shelf"><div class="empty-shop"><span>🍰</span><p>まだケーキはありません。<br>お気に入りのケーキをお店に並べてみよう！</p></div></div>
+      <div class="shelf-line"></div>
+    </section>
+  </main>
+  <footer><span>Cakey</span> · made with a little sugar & a lot of love</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/cake.js"></script>
 </body>
 </html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff6f0">
+  <title>できあがり — Cakey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/cake.css">
+</head>
+<body class="finish-page">
+  <div class="shop-background" aria-hidden="true"><span class="bg-sparkle sparkle-one">✦</span><span class="bg-sparkle sparkle-two">✧</span><span class="bg-sparkle sparkle-three">✿</span></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Cakey ホーム">
+      <span class="brand-mark">✿</span>
+      <span><strong>Cakey</strong><small>little cake atelier</small></span>
+    </a>
+    <span class="top-note"><span class="open-dot"></span> あなただけのケーキができました。</span>
+  </header>
+  <main class="completion-main">
+    <section class="completion-heading">
+      <div class="eyebrow"><span></span> YOUR CAKE IS READY <span></span></div>
+      <h1>できあがり！</h1>
+      <p id="finish-cake-summary"></p>
+    </section>
+    <section class="completion-card" aria-label="完成したケーキ">
+      <div class="cake-scene final-scene" id="finish-scene" aria-label="スタンドの上で回転するケーキ">
+        <div class="scene-glow"></div>
+        <span class="scene-flower flower-a">✿</span><span class="scene-flower flower-b">✾</span><span class="scene-star star-a">✧</span><span class="scene-star star-b">✦</span>
+        <div class="cake-spin final-cake-spin"><div class="cake-stack" id="finish-cake-stack"></div></div>
+        <div class="cake-stand"><div class="stand-top"></div><div class="stand-neck"></div><div class="stand-foot"></div></div>
+        <div class="scene-shadow"></div>
+      </div>
+      <div class="completion-name" id="finish-cake-name">あなただけのケーキ</div>
+      <div class="completion-message">くるくる回るケーキを、いろんな角度から楽しんでね。</div>
+      <div class="completion-actions">
+        <button class="button-secondary" id="restart-cake" type="button">もう一度つくる</button>
+        <button class="button-primary" id="save-final-cake" type="button">♡ お店に飾る</button>
+      </div>
+    </section>
+  </main>
+  <footer><span>Cakey</span> · made with a little sugar & a lot of love</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/cake.js"></script>
+</body>
+</html>
